@@ -1,0 +1,11 @@
+En Arch son dependencias
+
+sqlite3
+json-c
+
+
+
+pablo@trinity:~/my_forks/hubbergram$ ./build/linux/x86_64/release/gendbkey 
+Begining key generation
+Writing to header file... 
+Write secret to file... 

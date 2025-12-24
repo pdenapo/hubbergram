@@ -1,15 +1,7 @@
-# Detect MSYS2 environment
-ifeq ($(MSYSTEM),MINGW64)
-    CC = gcc
-    CFLAGS = -Wall -Wextra -std=c99 -pthread -D_GNU_SOURCE -I/mingw64/include
-    LIBS = -lsqlite3 -ljson-c -lssl -lcrypto -lpthread -L/mingw64/lib
-    LDFLAGS = -lmingw32_extended
-else
-    CC = gcc
-    CFLAGS = -Wall -Wextra -std=c99 -pthread -D_GNU_SOURCE
-    LIBS = -lsqlite3 -ljson-c -lssl -lcrypto -lpthread
-    LDFLAGS = -lmingw32_extended
-endif
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -pthread -D_GNU_SOURCE
+LIBS = -lsqlite3 -ljson-c -lssl -lcrypto -lpthread
+LDFLAGS = -lmingw32_extended
 
 SRCDIR = source
 INCDIR = include

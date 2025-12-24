@@ -32,6 +32,8 @@ static void xor_obfuscate(unsigned char *data, int len, unsigned char key) {
 int main() {
     unsigned char key[KEY_LEN];
     unsigned char obfus_keys[OBFUS_LAYERS];
+
+    printf("Begining key generation\n");
     
     gen_random_bytes(key, KEY_LEN);
     gen_random_bytes(obfus_keys, OBFUS_LAYERS);
@@ -42,7 +44,16 @@ int main() {
     }
     
     // Write to header file
-    FILE *f = fopen("db_key.h", "w");
+
+    printf("Writing to header file... \n");
+
+    FILE *f = fopen("./db_keys/db_key.h", "w");
+
+    if (!f) {
+        printf("Error creating header file\n");
+        exit(1);
+    }
+
     fprintf(f, "#ifndef DB_KEY_H\n#define DB_KEY_H\n");
     fprintf(f, "static const unsigned char DB_KEY[%d] = {", KEY_LEN);
     for(int i = 0; i < KEY_LEN; i++) {
@@ -57,6 +68,8 @@ int main() {
     fclose(f);
     
     // Write secret to file
+    printf("Write secret to file... \n");
+
     unsigned char clean_key[KEY_LEN];
     memcpy(clean_key, key, KEY_LEN);
     
@@ -65,7 +78,12 @@ int main() {
         xor_obfuscate(clean_key, KEY_LEN, obfus_keys[layer]);
     }
     
-    f = fopen("db_secret.txt", "w");
+    f = fopen("./db_keys/db_secret.txt", "w");
+        if (!f) {
+        printf("Error creating secret file\n");
+        exit(1);
+    }
+
     fprintf(f, "Database Key: ");
     for(int i = 0; i < KEY_LEN; i++) {
         fprintf(f, "%02x", clean_key[i]);

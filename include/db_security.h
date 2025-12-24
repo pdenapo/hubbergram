@@ -12,7 +12,7 @@ static void deobfuscate_key(unsigned char *key, int key_len, const unsigned char
 }
 
 static void get_db_password(char *password, int max_len) {
-    #include "../build/db_key.h"
+    #include "../db_keys/db_key.h"
     
     unsigned char clean_key[64];
     memcpy(clean_key, DB_KEY, 64);
